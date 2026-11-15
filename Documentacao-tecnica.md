@@ -6,6 +6,20 @@ do código — assim uma mudança de comportamento e a atualização do document
 descreve entram no mesmo *commit*, no mesmo *pull request*. Esta página é o
 índice deles.
 
+## Arquitetura e requisitos
+
+### [ARQUITETURA.md](https://github.com/davigpe/controlog/blob/main/docs/ARQUITETURA.md)
+Os diagramas **C4** nos níveis de contexto, contêineres e componentes, mais o
+caminho de uma requisição e o fluxo de deploy — todos em Mermaid, renderizados
+pelo GitHub. Inclui as decisões visíveis em cada nível e as limitações
+conhecidas, como o *snapshot* do banco não cobrir os comprovantes.
+
+### [REQUISITOS.md](https://github.com/davigpe/controlog/blob/main/docs/REQUISITOS.md)
+Requisitos funcionais, não funcionais, as treze regras de negócio e dez casos de
+uso com fluxos alternativos. Consolida no repositório os RF do RFC, que eram
+referenciados por código no plano de testes mas não estavam definidos aqui, e
+explica por que a RN06 e a RN07 foram revisadas.
+
 ## Operação e deploy
 
 ### [DEPLOY_AWS.md](https://github.com/davigpe/controlog/blob/main/docs/DEPLOY_AWS.md)
@@ -23,7 +37,20 @@ manual descrito no documento existe como contingência, não como rotina.
 migração para a AWS. Preservado para registro da evolução do projeto; o texto
 ainda se refere à Vercel como ambiente corrente e precisa de revisão.
 
+### [OBSERVABILIDADE.md](https://github.com/davigpe/controlog/blob/main/docs/OBSERVABILIDADE.md)
+Os nove alarmes do CloudWatch e o limite escolhido para cada um, o painel, o log
+da aplicação no Logs Insights com consultas prontas, e a verificação externa de
+`/health`. Explica por que o monitoramento é CloudWatch e não Prometheus com
+Grafana, e por que memória e disco vêm de um script no cron em vez do agente.
+
 ## Qualidade
+
+### [SEGURANCA.md](https://github.com/davigpe/controlog/blob/main/docs/SEGURANCA.md)
+As quatro camadas de análise estática — ESLint nas duas pontas, CodeQL como SAST,
+auditoria de dependências — e, principalmente, **o que foi conscientemente
+aceito**: cada advisory que sobrou, com o motivo e a exposição real medida. Inclui
+a análise do advisory do zod, que levou a um teto de 500 itens nas listas de
+pedidos.
 
 ### [PLANO_DE_TESTES.md](https://github.com/davigpe/controlog/blob/main/docs/PLANO_DE_TESTES.md)
 Casos de teste por funcionalidade, estratégia de testes das duas camadas, e como
@@ -54,6 +81,6 @@ Funcionalidades e melhorias previstas para as próximas iterações.
 | Onde | O que |
 |---|---|
 | [README.md](https://github.com/davigpe/controlog#readme) | Instalação local, scripts, estrutura do repositório, fluxo de colaboração |
-| [`infra/`](https://github.com/davigpe/controlog/tree/main/infra) | CloudFormation — `cicd.yml` (OIDC, role de deploy, perfil da instância) e `email.yml` (identidade SES, DKIM, MAIL FROM) |
-| [`.github/workflows/ci.yml`](https://github.com/davigpe/controlog/blob/main/.github/workflows/ci.yml) | Pipeline: lint, testes de backend e frontend, deploy |
+| [`infra/`](https://github.com/davigpe/controlog/tree/main/infra) | CloudFormation — `cicd.yml` (OIDC, role de deploy, perfil da instância), `email.yml` (identidade SES, DKIM, MAIL FROM) e `observabilidade.yml` (alarmes, painel, log, *health check*) |
+| [`.github/workflows/`](https://github.com/davigpe/controlog/tree/main/.github/workflows) | `ci.yml` (lint, testes, auditoria de dependências, deploy) e `codeql.yml` (SAST) |
 | [`controlog-backend/prisma/`](https://github.com/davigpe/controlog/tree/main/controlog-backend/prisma) | Esquema, migrações versionadas e *seed* |

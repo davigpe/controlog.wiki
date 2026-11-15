@@ -22,6 +22,10 @@ Católica de Santa Catarina, Joinville.
 | **[Decisões de projeto](Decisoes-de-projeto)** | Por que cada escolha relevante foi feita, e o que foi considerado no lugar |
 | **[Documentação técnica](Documentacao-tecnica)** | Índice dos documentos que vivem junto do código, em `docs/` |
 
+Os **diagramas C4** ficam em
+[`docs/ARQUITETURA.md`](https://github.com/davigpe/controlog/blob/main/docs/ARQUITETURA.md),
+onde o GitHub os renderiza a partir do Mermaid.
+
 Para instalar e rodar localmente, o caminho é o
 [README do repositório](https://github.com/davigpe/controlog#readme) — ele fica ao
 lado do código e é o que não pode ficar desatualizado.
@@ -51,9 +55,10 @@ Conforme as
 | Testes automatizados com cobertura mínima (75% back / 25% front) | ✅ **88,77%** e **79,89%** de *statements*, medidos na 1.10.0 |
 | Acessibilidade WCAG 2.1 AA | ✅ auditada — ver [AUDITORIA_ACESSIBILIDADE.md](https://github.com/davigpe/controlog/blob/main/docs/AUDITORIA_ACESSIBILIDADE.md) |
 | Documentação em Wiki | ✅ esta wiki |
-| Diagrama de arquitetura C4 ou equivalente | ⏳ pendente — ver [Arquitetura](Arquitetura) |
-| Análise estática de código e segurança | ⏳ pendente — ESLint hoje só no frontend, sem SAST |
-| Monitoramento ou observabilidade | ⏳ pendente — caminho definido: CloudWatch por CloudFormation |
+| Diagrama de arquitetura C4 ou equivalente | ✅ níveis 1 a 3 em [ARQUITETURA.md](https://github.com/davigpe/controlog/blob/main/docs/ARQUITETURA.md) |
+| Documentação de requisitos e casos de uso | ✅ [REQUISITOS.md](https://github.com/davigpe/controlog/blob/main/docs/REQUISITOS.md) |
+| Análise estática de código e segurança | ✅ ESLint nas duas pontas, CodeQL como SAST, auditoria de dependências — [SEGURANCA.md](https://github.com/davigpe/controlog/blob/main/docs/SEGURANCA.md) |
+| Monitoramento ou observabilidade | ⚙️ definido em CloudFormation, pendente de subir a stack — [OBSERVABILIDADE.md](https://github.com/davigpe/controlog/blob/main/docs/OBSERVABILIDADE.md) |
 
 Para reproduzir a medição de cobertura, `npm run test:coverage` em
 `controlog-backend/` e em `controlog-frontend/`.

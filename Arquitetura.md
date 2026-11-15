@@ -35,8 +35,13 @@ Caddy, nginx e Express rodam como contêineres na **mesma instância EC2**
 (`t3.micro`), orquestrados por Docker Compose. O banco é um RDS PostgreSQL
 separado, na mesma VPC.
 
-> **Diagrama C4 pendente.** Esta página descreve os níveis de contexto e de
-> contêineres em texto; o diagrama formal em Mermaid ainda será acrescentado aqui.
+> **Os diagramas C4 ficam no repositório**, em
+> [`docs/ARQUITETURA.md`](https://github.com/davigpe/controlog/blob/main/docs/ARQUITETURA.md):
+> contexto, contêineres, componentes da API, o caminho de uma requisição e o
+> fluxo de deploy, em Mermaid, que o GitHub renderiza. Ficam lá e não aqui porque
+> um diagrama desatualizado é pior do que nenhum, e no repositório ele muda no
+> mesmo *commit* que muda o código. Esta página descreve a mesma topologia em
+> texto.
 
 ## Camadas do backend
 
