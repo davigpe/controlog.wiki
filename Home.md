@@ -9,7 +9,7 @@ Católica de Santa Catarina, Joinville.
 | | |
 |---|---|
 | Produção | <https://controlog.app> |
-| Versão no ar | **1.10.2** |
+| Versão no ar | **1.12.3** |
 | Código | <https://github.com/davigpe/controlog> |
 | Infraestrutura | AWS — EC2 (`t3.micro`), RDS PostgreSQL, SES, Route 53 via Cloudflare |
 | Deploy | GitHub Actions → AWS SSM, automático no `main` |
